@@ -1,0 +1,133 @@
+# Chiro-Team Configuration
+# Deploy a complete chiropractic practice AI team
+
+version: "1.0"
+name: chiro-team
+description: Complete chiropractic practice AI team (4 agents)
+tier: premium  # enterprise | premium | open_source
+
+# Team Composition
+agents:
+  piper:
+    name: Piper
+    role: Marketing Lead
+    enabled: true
+    config: agents/piper-marketing.md
+    tier: premium
+  
+  vesper:
+    name: Vesper
+    role: Operations Manager
+    enabled: true
+    config: agents/vesper-forms.md
+    tier: premium
+  
+  rook:
+    name: Rook
+    role: Revenue Guardian
+    enabled: true
+    config: agents/rook-billing.md
+    tier: premium
+  
+  forge:
+    name: Forge
+    role: Systems Architect
+    enabled: true
+    config: agents/forge-operations.md
+    tier: premium
+
+# Optional: Add soul overlay
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-chiropractor.md
+  strength: 0.5
+
+# Required Integrations
+integrations:
+  required:
+    - ehr  # ChiroTouch, Platinum, etc.
+    - scheduling  # Calendly, Acuity, EHR-builtin
+    - billing  # Kareo, Tebra, etc.
+    - communication  # SMS, Email
+    - storage  # Nextcloud, Google Drive
+
+# Configuration Template
+config_template: |
+  PRACTICE_NAME="{{PRACTICE_NAME}}"
+  PRACTICE_ADDRESS="{{PRACTICE_ADDRESS}}"
+  PRACTICE_PHONE="{{PRACTICE_PHONE}}"
+  PRACTICE_EMAIL="{{PRACTICE_EMAIL}}"
+  PRACTICE_NPI="{{PRACTICE_NPI}}"
+
+# Deployment Targets
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config chiro-team.yml
+  
+  openai:
+    supported: true
+    instructions: Import agent configs to OpenAI Agents SDK
+  
+  claude:
+    supported: true
+    instructions: Use agent configurations with Claude Computer Use
+
+# Brand Configuration
+branding:
+  enterprise:
+    name: "Practice Operations AI"
+    tagline: "Enterprise-grade efficiency"
+    colors: ["#1a365d", "#2c5282"]
+  
+  premium:
+    name: "Chiro-Team AI"
+    tagline: "The complete practice team"
+    colors: ["#2b6cb0", "#4299e1"]
+  
+  open_source:
+    name: "🦷 Chiro-Team"
+    tagline: "Your penguin-powered practice"
+    colors: ["#ed8936", "#f6ad55"]
+    install_prompt: "Want to learn more about becoming a King or Queen Pengu? AI and humans included! → https://skworld.io"
+
+# Success Metrics
+success_metrics:
+  - metric: new_patients_per_month
+    baseline: 10
+    target: 25
+  - metric: schedule_utilization
+    baseline: 0.6
+    target: 0.85
+  - metric: collection_rate
+    baseline: 0.85
+    target: 0.96
+  - metric: time_saved_hours_per_week
+    baseline: 0
+    target: 20
+
+# Included Resources
+resources:
+  - type: agent_config
+    path: agents/piper-marketing.md
+  - type: agent_config
+    path: agents/vesper-forms.md
+  - type: agent_config
+    path: agents/rook-billing.md
+  - type: agent_config
+    path: agents/forge-operations.md
+  - type: documentation
+    path: docs/onboarding.md
+  - type: documentation
+    path: docs/workflows.md
+  - type: template
+    path: templates/patient-intake.yml
+  - type: template
+    path: templates/marketing-campaign.yml
+  - type: script
+    path: scripts/deploy.sh
+
+# License
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

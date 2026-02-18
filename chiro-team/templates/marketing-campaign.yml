@@ -1,0 +1,349 @@
+# Marketing Campaign Template
+# Chiro-Team - Piper's Campaign Framework
+
+version: "1.0"
+name: new_patient_campaign
+description: Multi-channel new patient acquisition campaign
+
+# Campaign Configuration
+config:
+  name: "Spring Wellness Special"
+  objective: "Attract new patients with neck/back pain"
+  duration_days: 30
+  budget: 1000
+
+# Target Audience
+audience:
+  demographics:
+    - age_range: [25, 55]
+    - income: "middle to upper middle class"
+    - occupation: ["desk workers", "office professionals", "remote workers"]
+    
+  psychographics:
+    pain_points:
+      - "Chronic neck pain from desk work"
+      - "Lower back pain from sitting"
+      - "Headaches from poor posture"
+      - "Limited mobility affecting quality of life"
+      
+    motivations:
+      - "Want drug-free pain relief"
+      - "Seek holistic/alternative care"
+      - "Want to avoid surgery"
+      - "Looking for long-term wellness, not just quick fix"
+      
+    barriers:
+      - "Unsure if chiropractic is right for them"
+      - "Concerned about cost"
+      - "Nervous about adjustments"
+      - "Haven't found a trusted provider"
+
+# Campaign Offers
+offers:
+  - type: discount
+    name: "New Patient Special"
+    details: "$59 Initial Exam & Consultation (normally $150)"
+    requirements: "New patients only, first visit"
+    expiration: 30_days
+    limit: 100_redemptions
+    
+  - type: content
+    name: "Free Guide"
+    details: "Download: '7 Days to Better Posture' guide"
+    requirements: "Email opt-in"
+    
+  - type: event
+    name: "Free Workshop"
+    details: "Attend: 'Ergonomics for Remote Workers' webinar"
+    requirements: "Registration"
+
+# Channels
+channels:
+  google_ads:
+    enabled: true
+    budget_daily: 30
+    targeting:
+      keywords:
+        - "chiropractor near me"
+        - "neck pain relief"
+        - "back pain treatment"
+        - "chiropractic for office workers"
+      location: "practice_service_area"
+      radius: "15 miles"
+      
+    ad_copy:
+      headlines:
+        - "Need Neck Pain Relief?"
+        - "Desk Causing Back Pain?"
+        - "Chiropractor in [City]"
+        - "Drug-Free Pain Relief"
+        
+      descriptions:
+        - "Expert chiropractic care for office workers. Same-week appointments available."
+        - "Say goodbye to chronic pain. Natural, drug-free treatment that works."
+        - "New patients get $59 initial exam. Book online today."
+        
+      extensions:
+        - sitelink: "Our Services"
+        - sitelink: "Patient Reviews"
+        - sitelink: "Book Appointment"
+        - call: "Call Now"
+        
+  facebook_instagram:
+    enabled: true
+    budget_daily: 20
+    targeting:
+      interests:
+        - "Wellness"
+        - "Holistic health"
+        - "Yoga"
+        - "Fitness"
+        - "Remote work"
+      behaviors:
+        - "Frequent travelers"
+        - "Office workers"
+      demographics:
+        age: [25, 55]
+        location: "practice_service_area"
+        
+    ad_formats:
+      - type: image_carousel
+        images:
+          - "neck_pain_relief.jpg"
+          - "back_pain_solution.jpg"
+          - "wellness_journey.jpg"
+        headlines:
+          - "Neck Pain from Screens?"
+          - "Back Pain Slowing You Down?"
+          - "Start Your Wellness Journey"
+        cta: "Book Now"
+        
+      - type: video
+        length: 30
+        content: "Dr. Smith explains how chiropractic helps desk workers"
+        cta: "Get Your Free Guide"
+        
+  local_seo:
+    enabled: true
+    actions:
+      - google_business_profile_update
+      - local_directory_creation
+      - review_generation_campaign
+      - citation_audit
+      
+  email:
+    enabled: true
+    budget: 50  # Email platform cost
+    sequences:
+      - name: "Nurture Sequence"
+        trigger: opt_in
+        emails:
+          - delay_hours: 0
+            subject: "Welcome! Here's your free guide"
+            template: welcome_email
+            
+          - delay_hours: 24
+            subject: "Why chiropractic for office pain?"
+            template: educational_1
+            
+          - delay_hours: 48
+            subject: "What to expect at your first visit"
+            template: what_to_expect
+            
+          - delay_hours: 72
+            subject: "Still dealing with pain?"
+            template: soft_close_offer
+            
+          - delay_days: 7
+            subject: "Special offer just for you"
+            template: discount_offer
+
+# Content Calendar
+content_calendar:
+  # Week 1 - Awareness
+  week_1:
+    monday:
+      - channel: instagram
+        type: educational
+        content: "Did you know? 80% of Americans experience back pain at some point. 💪"
+        
+    tuesday:
+      - channel: facebook
+        type: patient_story
+        content: "Testimonial: 'After 2 weeks of care, I'm finally sleeping through the night!' - Sarah M."
+        
+    wednesday:
+      - channel: email
+        type: newsletter
+        subject: "5 Desk Stretches for Neck Pain"
+        
+    thursday:
+      - channel: tiktok
+        type: behind_scenes
+        content: "Dr. Smith showing proper sitting posture 🔥"
+        
+    friday:
+      - channel: instagram
+        type: promotional
+        content: "New Patient Special: $59 Initial Exam. Link in bio! 📲"
+
+  # Week 2 - Education
+  week_2:
+    monday:
+      - channel: facebook
+        type: educational
+        content: "Myth vs Fact: Chiropractic adjustments are safe! ✅"
+        
+    tuesday:
+      - channel: instagram
+        type: tips
+        content: "Pro tip: Your pillow might be causing your neck pain. Here's how to choose... 🛏️"
+        
+    wednesday:
+      - channel: email
+        type: follow_up
+        subject: "Questions about chiropractic? We have answers."
+        
+    thursday:
+      - channel: google_ads
+        type: retargeting
+        content: "Come back and book! Special still available 🎁"
+        
+    friday:
+      - channel: instagram
+        type: community
+        content: "TGIF! What are your weekend plans? Drop a 🦾 if you're dealing with pain this week."
+
+  # Week 3 - Conversion
+  week_3:
+    monday:
+      - channel: facebook
+        type: promotional
+        content: "Limited time offer ends this week! $59 for new patients. 💥"
+        
+    tuesday:
+      - channel: instagram
+        type: educational
+        content: "The connection between stress and tension headaches 🤯"
+        
+    wednesday:
+      - channel: email
+        type: last_chance
+        subject: "Last 48 hours: New Patient Special"
+        
+    thursday:
+      - channel: google_ads
+        type: conversion
+        content: "Book now. First 100 callers get priority scheduling! 📞"
+        
+    friday:
+      - channel: facebook
+        type: testimonial
+        content: "Video: Dr. Smith explains the adjustment process. No surprises here! 🎬"
+
+  # Week 4 - Retention
+  week_4:
+    monday:
+      - channel: instagram
+        type: educational
+        content: "Chiropractic isn't just for pain - it's for performance! 🚀"
+        
+    tuesday:
+      - channel: facebook
+        type: community
+        content: "Happy Tuesday! Share your wellness wins below! ⬇️"
+        
+    wednesday:
+      - channel: email
+        type: survey
+        subject: "How can we better serve you?"
+        
+    thursday:
+      - channel: instagram
+        type: promotional
+        content: "Refer a friend, get $50 credit! 🎁"
+        
+    friday:
+      - channel: summary
+        type: roundup
+        content: "This month's top tips. Save for later! 📌"
+
+# Budget Allocation
+budget:
+  total: 1000
+  allocation:
+    google_ads: 400  # 40%
+    facebook_instagram: 300  # 30%
+    local_seo: 100  # 10%
+    email_tools: 50  # 5%
+    content_creation: 100  # 10%
+    contingency: 50  # 5%
+
+# KPIs & Tracking
+kpis:
+  primary:
+    - metric: new_patients
+      target: 25
+      source: "EHR/Calendar"
+      
+    - metric: cost_per_acquisition
+      target: "< $40"
+      source: "Ads platform"
+      
+    - metric: conversion_rate
+      target: "> 3%"
+      source: "Website analytics"
+      
+  secondary:
+    - metric: website_visits
+      target: 2000
+    - metric: form_submissions
+      target: 100
+    - metric: phone_calls
+      target: 150
+    - metric: review_generated
+      target: 10
+    - metric: email_open_rate
+      target: "> 25%"
+
+# Attribution
+attribution:
+  model: "data_driven"
+  lookback_window: 30_days
+  channels:
+    - google_ads_click
+    - facebook_ads_click
+    - organic_search
+    - direct
+    - referral
+
+# Reporting
+reporting:
+  frequency: weekly
+  recipients:
+    - piper  # Marketing lead
+    - human  # Practice owner
+  dashboards:
+    - google_ads
+    - facebook_business
+    - google_analytics
+    - email_platform
+
+# A/B Testing
+experiments:
+  - name: "Headline Test"
+    variable: "Google Ads Headline"
+    variants:
+      - "Chiropractor Near Me"
+      - "Drug-Free Back Pain Relief"
+      - "Neck Pain Treatment That Works"
+    sample_size: 1000
+    duration: 7_days
+    
+  - name: "Offer Test"
+    variable: "Lead Magnet"
+    variants:
+      - "New Patient Exam ($59)"
+      - "Free Guide (7 Days to Better Posture)"
+    sample_size: 500
+    duration: 14_days

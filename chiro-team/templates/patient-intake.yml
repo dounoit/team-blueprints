@@ -1,0 +1,382 @@
+# Patient Intake Form Template
+# Chiro-Team - Vesper's Workflow
+
+version: "1.0"
+name: patient_intake
+description: Digital intake form automation for new patients
+
+form_sections:
+  - name: personal_info
+    required: true
+    fields:
+      - id: first_name
+        type: text
+        required: true
+        label: "First Name"
+      
+      - id: last_name
+        type: text
+        required: true
+        label: "Last Name"
+      
+      - id: date_of_birth
+        type: date
+        required: true
+        label: "Date of Birth"
+      
+      - id: gender
+        type: select
+        required: true
+        label: "Gender"
+        options: ["Male", "Female", "Non-binary", "Prefer not to say"]
+      
+      - id: email
+        type: email
+        required: true
+        label: "Email Address"
+      
+      - id: phone
+        type: phone
+        required: true
+        label: "Phone Number"
+      
+      - id: address
+        type: text
+        required: true
+        label: "Street Address"
+      
+      - id: city
+        type: text
+        required: true
+        label: "City"
+      
+      - id: state
+        type: text
+        required: true
+        label: "State"
+      
+      - id: zip
+        type: text
+        required: true
+        label: "ZIP Code"
+      
+      - id: emergency_contact_name
+        type: text
+        required: true
+        label: "Emergency Contact Name"
+      
+      - id: emergency_contact_phone
+        type: phone
+        required: true
+        label: "Emergency Contact Phone"
+
+  - name: insurance_info
+    required: true
+    fields:
+      - id: has_insurance
+        type: boolean
+        required: true
+        label: "Do you have health insurance?"
+        
+      - id: insurance_provider
+        type: text
+        required: false
+        label: "Insurance Provider (e.g., Aetna, BCBS)"
+        
+      - id: member_id
+        type: text
+        required: false
+        label: "Member ID"
+        
+      - id: group_number
+        type: text
+        required: false
+        label: "Group Number"
+        
+      - id: primary_insurance_subscriber
+        type: text
+        required: false
+        label: "Primary Insurance Subscriber"
+        
+      - id: subscriber_dob
+        type: date
+        required: false
+        label: "Subscriber Date of Birth"
+        
+      - id: relationship_to_subscriber
+        type: select
+        required: false
+        label: "Relationship to Subscriber"
+        options: ["Self", "Spouse", "Child", "Other"]
+        
+      - id: has_chiro_coverage
+        type: boolean
+        required: false
+        label: "Does your plan cover chiropractic care?"
+        
+      - id: visit_limit
+        type: number
+        required: false
+        label: "Annual visit limit (if known)"
+        
+      - id: copay_amount
+        type: currency
+        required: false
+        label: "Copay per visit (if known)"
+
+  - name: medical_history
+    required: true
+    fields:
+      - id: presenting_complaint
+        type: textarea
+        required: true
+        label: "What brings you in today? Please describe your symptoms."
+        
+      - id: pain_level
+        type: scale
+        required: true
+        label: "On a scale of 1-10, how would you rate your pain?"
+        min: 1
+        max: 10
+        
+      - id: pain_duration
+        type: select
+        required: true
+        label: "How long have you had these symptoms?"
+        options: ["Less than 1 week", "1-2 weeks", "2-4 weeks", "1-3 months", "3-6 months", "6-12 months", "Over 1 year"]
+        
+      - id: pain_location
+        type: checkbox_group
+        required: true
+        label: "Where is your pain located?"
+        options: ["Neck", "Upper Back", "Lower Back", "Shoulder (Left)", "Shoulder (Right)", "Arm (Left)", "Arm (Right)", "Hip (Left)", "Hip (Right)", "Leg (Left)", "Leg (Right)", "Head", "Other"]
+        
+      - id: pain_type
+        type: checkbox_group
+        required: false
+        label: "What type of pain is it?"
+        options: ["Sharp", "Dull/Aching", "Burning", "Stinging", "Throbbing", "Tingling", "Numbness", "Weakness"]
+        
+      - id: pain_radiation
+        type: boolean
+        required: true
+        label: "Does the pain radiate or spread to other areas?"
+        
+      - id: pain_radiation_details
+        type: textarea
+        required: false
+        label: "Please describe the radiation pattern"
+        
+      - id: what_makes_it_better
+        type: textarea
+        required: false
+        label: "What makes your pain feel better?"
+        
+      - id: what_makes_it_worse
+        type: textarea
+        required: false
+        label: "What makes your pain feel worse?"
+        
+      - id: previous_treatment
+        type: textarea
+        required: false
+        label: "Have you received treatment for this before? If so, what kind?"
+        
+      - id: previous_chiro_care
+        type: boolean
+        required: true
+        label: "Have you seen a chiropractor before?"
+        
+      - id: previous_chiro_details
+        type: textarea
+        required: false
+        label: "Please describe your previous chiropractic experience"
+
+  - name: medical_conditions
+    required: true
+    fields:
+      - id: conditions
+        type: checkbox_group
+        required: true
+        label: "Do you have or have you ever had any of the following?"
+        options:
+          - id: arthritis
+            label: "Arthritis"
+          - id: bone_fractures
+            label: "Bone Fractures"
+          - id: cancer
+            label: "Cancer"
+          - id: diabetes
+            label: "Diabetes"
+          - id: heart_disease
+            label: "Heart Disease/High Blood Pressure"
+          - id: stroke
+            label: "Stroke"
+          - id: osteoporosis
+            label: "Osteoporosis"
+          - id: spinal_surgery
+            label: "Spinal Surgery"
+          - id: joint_replacement
+            label: "Joint Replacement"
+          - id: herniated_disc
+            label: "Herniated Disc"
+          - id: chronic_pain
+            label: "Chronic Pain Condition"
+          - id: fibromyalgia
+            label: "Fibromyalgia"
+          - id: autoimmune
+            label: "Autoimmune Condition"
+          - id: none
+            label: "None of the above"
+            
+      - id: conditions_other
+        type: textarea
+        required: false
+        label: "Please list any other conditions not mentioned above"
+
+  - name: medications
+    required: false
+    fields:
+      - id: current_medications
+        type: textarea
+        required: false
+        label: "List all current medications (including dosage if known)"
+        
+      - id: supplements
+        type: textarea
+        required: false
+        label: "List any supplements or herbal remedies you take"
+        
+      - id: allergies
+        type: textarea
+        required: true
+        label: "Do you have any allergies? Please list them."
+
+  - name: lifestyle
+    required: true
+    fields:
+      - id: occupation
+        type: text
+        required: true
+        label: "What is your occupation?"
+        
+      - id: work_type
+        type: select
+        required: true
+        label: "Primary work activity"
+        options: ["Sedentary (desk work)", "Moderate (mix of sitting/standing)", "Physical (labor/active)", "Retired", "Student", "Unemployed"]
+        
+      - id: exercise_frequency
+        type: select
+        required: true
+        label: "How often do you exercise?"
+        options: ["Daily", "3-4x per week", "1-2x per week", "Occasionally", "Rarely", "Never"]
+        
+      - id: exercise_types
+        type: checkbox_group
+        required: false
+        label: "What types of exercise?"
+        options: ["Walking", "Running", "Weightlifting", "Yoga", "Swimming", "Cycling", "Sports", "CrossFit", "Other"]
+        
+      - id: stress_level
+        type: scale
+        required: true
+        label: "Rate your stress level (1 = low, 10 = high)"
+        min: 1
+        max: 10
+
+  - name: consent
+    required: true
+    fields:
+      - id: hipaa_consent
+        type: boolean
+        required: true
+        label: "I acknowledge that I have received and reviewed the Notice of Privacy Practices (HIPAA)."
+        
+      - id: treatment_consent
+        type: boolean
+        required: true
+        label: "I consent to chiropractic examination and treatment."
+        
+      - id: financial_consent
+        type: boolean
+        required: true
+        label: "I understand that I am financially responsible for charges not covered by my insurance."
+        
+      - id: cancellation_policy
+        type: boolean
+        required: true
+        label: "I understand the practice's cancellation/no-show policy (24-hour notice required)."
+        
+      - id: email_marketing
+        type: boolean
+        required: false
+        label: "I would like to receive health tips and practice updates via email."
+        
+      - id: sms_reminders
+        type: boolean
+        required: false
+        label: "I would like to receive appointment reminders via text message."
+        
+      - id: patient_signature
+        type: signature
+        required: true
+        label: "Patient Signature (or parent/guardian if under 18)"
+        
+      - id: signature_date
+        type: date
+        required: true
+        label: "Date"
+
+# Automation Workflow
+automation:
+  trigger: form_submitted
+  
+  actions:
+    - name: parse_data
+      description: "Extract and validate form data"
+      
+    - name: create_patient_record
+      description: "Create patient in EHR"
+      depends_on: parse_data
+      
+    - name: send_confirmation
+      description: "Send patient confirmation email"
+      provider: email
+      template: "intake_confirmation"
+      depends_on: create_patient_record
+      
+    - name: notify_front_desk
+      description: "Alert Vesper of new patient"
+      channel: internal
+      message: "New patient intake completed: {patient_name}"
+      
+    - name: update_crm
+      description: "Update marketing CRM"
+      provider: crm
+      action: "log_conversion"
+      depends_on: parse_data
+      
+    - name: schedule_follow_up
+      description: "Schedule follow-up if needed"
+      condition: "{pain_level} >= 7"
+      action: "create_task"
+      task_type: "follow_up_call"
+      
+# Notifications
+notifications:
+  patient:
+    - event: form_submitted
+      channel: email
+      template: intake_confirmation
+      
+  internal:
+    - event: form_submitted
+      channel: slack
+      channel_name: "#new-patients"
+      
+  clinical:
+    - event: red_flag_symptoms
+      condition: "{pain_duration} > 3 months OR {red_flags_present} = true"
+      channel: internal
+      priority: high

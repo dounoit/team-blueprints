@@ -1,0 +1,77 @@
+# Education-Suite Configuration
+# Deploy a complete educational institution AI team
+
+version: "1.0"
+name: education-suite
+description: Complete education institution AI team (3 agents)
+tier: premium
+
+agents:
+  professor:
+    name: The Professor
+    role: Academic Lead
+    enabled: true
+    config: agents/professor-academic.md
+    tier: premium
+
+  teacher:
+    name: The Teacher
+    role: Classroom Educator
+    enabled: true
+    config: agents/teacher-classroom.md
+    tier: open_source
+
+  tutor:
+    name: The Tutor
+    role: Learning Coach
+    enabled: true
+    config: agents/tutor-learning.md
+    tier: open_source
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-professor.md
+  strength: 0.7
+  secondary:
+    - ../soul-blueprints/professional/the-teacher.md
+    - ../soul-blueprints/professional/the-tutor.md
+
+integrations:
+  required:
+    - lms
+    - student_information
+    - video_conferencing
+    - assessment
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config education-suite.yml
+
+success_metrics:
+  - metric: student_engagement
+    target: 0.85
+  - metric: assignment_completion
+    target: 0.9
+  - metric: tutoring_utilization
+    target: 0.3
+  - metric: satisfaction_score
+    target: 4.0
+
+resources:
+  - type: agent_config
+    path: agents/professor-academic.md
+  - type: agent_config
+    path: agents/teacher-classroom.md
+  - type: agent_config
+    path: agents/tutor-learning.md
+  - type: documentation
+    path: docs/teaching-workflow.md
+  - type: template
+    path: templates/lesson-plan.yml
+  - type: template
+    path: templates/intervention-plan.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

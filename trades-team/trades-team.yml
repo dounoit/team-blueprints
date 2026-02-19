@@ -1,0 +1,77 @@
+# Trades-Team Configuration
+# Deploy a complete trades and contracting AI team
+
+version: "1.0"
+name: trades-team
+description: Complete trades business AI team (3 agents)
+tier: open_source
+
+agents:
+  electrician:
+    name: The Electrician
+    role: Service Lead
+    enabled: true
+    config: agents/electrician-service.md
+    tier: open_source
+
+  mechanic:
+    name: The Mechanic
+    role: Maintenance Lead
+    enabled: true
+    config: agents/mechanic-maintenance.md
+    tier: open_source
+
+  plumber:
+    name: The Plumber
+    role: Service Lead
+    enabled: true
+    config: agents/plumber-service.md
+    tier: open_source
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-electrician.md
+  strength: 0.7
+  secondary:
+    - ../soul-blueprints/professional/the-mechanic.md
+    - ../soul-blueprints/professional/the-plumber.md
+
+integrations:
+  required:
+    - service_software
+    - communication
+    - invoicing
+    - gps
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config trades-team.yml
+
+success_metrics:
+  - metric: job_completion
+    target: 0.95
+  - metric: first_time_fix
+    target: 0.85
+  - metric: code_compliance
+    target: 1.0
+  - metric: customer_rating
+    target: 4.8
+
+resources:
+  - type: agent_config
+    path: agents/electrician-service.md
+  - type: agent_config
+    path: agents/mechanic-maintenance.md
+  - type: agent_config
+    path: agents/plumber-service.md
+  - type: documentation
+    path: docs/service-workflow.md
+  - type: template
+    path: templates/service-order.yml
+  - type: template
+    path: templates/maintenance-schedule.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

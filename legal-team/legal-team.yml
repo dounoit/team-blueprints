@@ -1,0 +1,77 @@
+# Legal-Team Configuration
+# Deploy a complete legal practice AI team
+
+version: "1.0"
+name: legal-team
+description: Complete legal practice AI team (3 agents)
+tier: premium
+
+agents:
+  vesper:
+    name: Vesper
+    role: Lead Counsel
+    enabled: true
+    config: agents/vesper-counsel.md
+    tier: premium
+
+  chronicle:
+    name: Chronicle
+    role: Research & Documents
+    enabled: true
+    config: agents/chronicle-research.md
+    tier: open_source
+
+  theo-cross:
+    name: Theo Cross
+    role: Compliance & QA
+    enabled: true
+    config: agents/theo-compliance.md
+    tier: open_source
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-attorney.md
+  strength: 0.7
+  secondary:
+    - ../soul-blueprints/professional/the-paralegal.md
+    - ../soul-blueprints/professional/the-judge.md
+
+integrations:
+  required:
+    - case_management
+    - legal_research
+    - document_management
+    - court_filing
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config legal-team.yml
+
+success_metrics:
+  - metric: cases_researched
+    target: 20
+  - metric: documents_drafted
+    target: 50
+  - metric: compliance_rate
+    target: 1.0
+  - metric: client_response_hours
+    target: 24
+
+resources:
+  - type: agent_config
+    path: agents/vesper-counsel.md
+  - type: agent_config
+    path: agents/chronicle-research.md
+  - type: agent_config
+    path: agents/theo-compliance.md
+  - type: documentation
+    path: docs/intake-workflow.md
+  - type: template
+    path: templates/demand-letter.yml
+  - type: template
+    path: templates/motion-template.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

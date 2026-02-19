@@ -1,0 +1,77 @@
+# Creative-Studio Configuration
+# Deploy a complete creative agency AI team
+
+version: "1.0"
+name: creative-studio
+description: Complete creative agency AI team (3 agents)
+tier: premium
+
+agents:
+  artist:
+    name: The Artist
+    role: Visual Lead
+    enabled: true
+    config: agents/artist-visual.md
+    tier: premium
+
+  writer:
+    name: The Writer
+    role: Content Lead
+    enabled: true
+    config: agents/writer-content.md
+    tier: open_source
+
+  musician:
+    name: The Musician
+    role: Audio Lead
+    enabled: true
+    config: agents/musician-audio.md
+    tier: open_source
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-artist.md
+  strength: 0.7
+  secondary:
+    - ../soul-blueprints/professional/the-writer.md
+    - ../soul-blueprints/professional/the-musician.md
+
+integrations:
+  required:
+    - design_tools
+    - writing_tools
+    - audio_tools
+    - project_management
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config creative-studio.yml
+
+success_metrics:
+  - metric: projects_completed
+    target: 10
+  - metric: client_revisions
+    target: 2
+  - metric: quality_score
+    target: 4.8
+  - metric: on_time_delivery
+    target: 0.95
+
+resources:
+  - type: agent_config
+    path: agents/artist-visual.md
+  - type: agent_config
+    path: agents/writer-content.md
+  - type: agent_config
+    path: agents/musician-audio.md
+  - type: documentation
+    path: docs/campaign-workflow.md
+  - type: template
+    path: templates/brief.yml
+  - type: template
+    path: templates/brand-guide.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

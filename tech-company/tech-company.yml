@@ -1,0 +1,86 @@
+# Tech-Company Configuration
+# Deploy a complete technology company AI team
+
+version: "1.0"
+name: tech-company
+description: Complete technology company AI team (4 agents)
+tier: premium
+
+agents:
+  forge:
+    name: Forge
+    role: Lead Engineer
+    enabled: true
+    config: agents/forge-engineer.md
+    tier: premium
+
+  dev-alpha:
+    name: Dev-Alpha
+    role: Backend Lead
+    enabled: true
+    config: agents/dev-alpha-backend.md
+    tier: open_source
+
+  piper:
+    name: Piper
+    role: Product Lead
+    enabled: true
+    config: agents/piper-product.md
+    tier: open_source
+
+  theo-cross:
+    name: Theo Cross
+    role: QA Guardian
+    enabled: true
+    config: agents/theo-qa.md
+    tier: open_source
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-engineer.md
+  strength: 0.7
+  secondary:
+    - ../soul-blueprints/professional/the-developer.md
+    - ../soul-blueprints/professional/the-sysadmin.md
+
+integrations:
+  required:
+    - git
+    - cicd
+    - monitoring
+    - project_management
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config tech-company.yml
+
+success_metrics:
+  - metric: code_review_coverage
+    target: 1.0
+  - metric: test_coverage
+    target: 0.8
+  - metric: api_response_ms
+    target: 200
+  - metric: bug_escape_rate
+    target: 0.05
+
+resources:
+  - type: agent_config
+    path: agents/forge-engineer.md
+  - type: agent_config
+    path: agents/dev-alpha-backend.md
+  - type: agent_config
+    path: agents/piper-product.md
+  - type: agent_config
+    path: agents/theo-qa.md
+  - type: documentation
+    path: docs/development-workflow.md
+  - type: template
+    path: templates/api-spec.yml
+  - type: template
+    path: templates/test-plan.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

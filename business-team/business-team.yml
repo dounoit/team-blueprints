@@ -1,0 +1,79 @@
+# Business-Team Configuration
+# Deploy a complete business operations AI team
+
+version: "1.0"
+name: business-team
+description: Complete business operations AI team (3 agents)
+tier: premium
+
+agents:
+  executive:
+    name: The Executive
+    role: Strategic Leader
+    enabled: true
+    config: agents/executive-strategy.md
+    tier: premium
+
+  sales-rep:
+    name: The Sales Rep
+    role: Revenue Driver
+    enabled: true
+    config: agents/sales-revenue.md
+    tier: open_source
+
+  organizer:
+    name: The Organizer
+    role: Operations Manager
+    enabled: true
+    config: agents/organizer-ops.md
+    tier: open_source
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-executive.md
+  strength: 0.7
+  secondary:
+    - ../soul-blueprints/professional/the-sales-rep.md
+    - ../soul-blueprints/professional/the-solopreneur.md
+    - ../soul-blueprints/professional/the-organizer.md
+    - ../soul-blueprints/professional/the-coordinator.md
+
+integrations:
+  required:
+    - crm
+    - project_management
+    - communication
+    - documents
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config business-team.yml
+
+success_metrics:
+  - metric: pipeline_value
+    target: 3000000
+  - metric: win_rate
+    target: 0.3
+  - metric: process_improvement
+    target: 0.2
+  - metric: client_satisfaction
+    target: 4.5
+
+resources:
+  - type: agent_config
+    path: agents/executive-strategy.md
+  - type: agent_config
+    path: agents/sales-revenue.md
+  - type: agent_config
+    path: agents/organizer-ops.md
+  - type: documentation
+    path: docs/sales-to-delivery.md
+  - type: template
+    path: templates/proposal.yml
+  - type: template
+    path: templates/project-plan.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

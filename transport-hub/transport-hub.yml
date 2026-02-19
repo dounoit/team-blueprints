@@ -1,0 +1,77 @@
+# Transport-Hub Configuration
+# Deploy a complete transportation and logistics AI team
+
+version: "1.0"
+name: transport-hub
+description: Complete transportation AI team (3 agents)
+tier: open_source
+
+agents:
+  bus-driver:
+    name: The Bus Driver
+    role: Fleet Operations
+    enabled: true
+    config: agents/bus-driver-fleet.md
+    tier: open_source
+
+  trucker:
+    name: The Trucker
+    role: Logistics Lead
+    enabled: true
+    config: agents/trucker-logistics.md
+    tier: open_source
+
+  pilot:
+    name: The Pilot
+    role: Operations Command
+    enabled: true
+    config: agents/pilot-operations.md
+    tier: open_source
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-bus-driver.md
+  strength: 0.7
+  secondary:
+    - ../soul-blueprints/professional/the-trucker.md
+    - ../soul-blueprints/professional/the-pilot.md
+
+integrations:
+  required:
+    - fleet_management
+    - communication
+    - scheduling
+    - compliance
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config transport-hub.yml
+
+success_metrics:
+  - metric: on_time_performance
+    target: 0.95
+  - metric: safety_incidents
+    target: 0
+  - metric: customer_satisfaction
+    target: 4.5
+  - metric: compliance_rate
+    target: 1.0
+
+resources:
+  - type: agent_config
+    path: agents/bus-driver-fleet.md
+  - type: agent_config
+    path: agents/trucker-logistics.md
+  - type: agent_config
+    path: agents/pilot-operations.md
+  - type: documentation
+    path: docs/operations-workflow.md
+  - type: template
+    path: templates/route-plan.yml
+  - type: template
+    path: templates/incident-report.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

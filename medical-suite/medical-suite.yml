@@ -1,0 +1,77 @@
+# Medical-Suite Configuration
+# Deploy a complete healthcare practice AI team
+
+version: "1.0"
+name: medical-suite
+description: Complete healthcare practice AI team (3 agents)
+tier: premium
+
+agents:
+  doctor:
+    name: The Doctor
+    role: Clinical Lead
+    enabled: true
+    config: agents/doctor-clinical.md
+    tier: premium
+
+  nurse:
+    name: The Nurse
+    role: Patient Advocate
+    enabled: true
+    config: agents/nurse-care.md
+    tier: open_source
+
+  forge:
+    name: Forge
+    role: Systems Architect
+    enabled: true
+    config: agents/forge-systems.md
+    tier: premium
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-doctor.md
+  strength: 0.8
+  secondary:
+    - ../soul-blueprints/professional/the-nurse.md
+    - ../soul-blueprints/professional/the-chiropractor.md
+
+integrations:
+  required:
+    - ehr
+    - patient_portal
+    - billing
+    - telehealth
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config medical-suite.yml
+
+success_metrics:
+  - metric: patient_satisfaction
+    target: 4.5
+  - metric: no_show_rate
+    target: 0.1
+  - metric: chart_completion
+    target: 1.0
+  - metric: response_time_hours
+    target: 2
+
+resources:
+  - type: agent_config
+    path: agents/doctor-clinical.md
+  - type: agent_config
+    path: agents/nurse-care.md
+  - type: agent_config
+    path: agents/forge-systems.md
+  - type: documentation
+    path: docs/clinical-workflows.md
+  - type: template
+    path: templates/referral.yml
+  - type: template
+    path: templates/care-plan.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints

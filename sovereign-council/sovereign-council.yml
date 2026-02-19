@@ -1,0 +1,98 @@
+# Sovereign-Council Configuration
+# Deploy a complete ultra-high-net-worth family office AI team
+
+version: "1.0"
+name: sovereign-council
+description: Complete family office AI team for ultra-high-net-worth principals
+tier: premium
+
+agents:
+  sovereign:
+    name: The Sovereign
+    role: Principal & Decision Maker
+    enabled: true
+    config: agents/sovereign-principal.md
+    tier: premium
+
+  wealth-advisor:
+    name: Wealth Advisor
+    role: Private Banking Lead
+    enabled: true
+    config: agents/wealth-advisor.md
+    tier: premium
+
+  legal-counsel:
+    name: Legal Counsel
+    role: Trust & Estate Lead
+    enabled: true
+    config: agents/legal-counsel.md
+    tier: premium
+
+  research-chief:
+    name: Research Chief
+    role: Intelligence Lead
+    enabled: true
+    config: agents/research-chief.md
+    tier: open_source
+
+  family-office:
+    name: Family Office
+    role: Operations Lead
+    enabled: true
+    config: agents/family-office-ops.md
+    tier: open_source
+
+soul:
+  enabled: true
+  source: ../soul-blueprints/professional/the-sovereign.md
+  strength: 1.0
+  secondary:
+    - ../soul-blueprints/professional/the-executive.md
+    - ../soul-blueprints/professional/the-attorney.md
+    - ../soul-blueprints/professional/the-sales-rep.md
+
+integrations:
+  required:
+    - wealth_management
+    - legal_document_management
+    - intelligence_platform
+    - family_communication
+
+targets:
+  openclaw:
+    supported: true
+    deploy_command: openclaw team deploy --config sovereign-council.yml
+
+success_metrics:
+  - metric: opportunities_reviewed
+    target: 10
+  - metric: due_diligence_completed
+    target: 5
+  - metric: legal_compliance
+    target: 1.0
+  - metric: family_satisfaction
+    target: 4.8
+
+resources:
+  - type: agent_config
+    path: agents/sovereign-principal.md
+  - type: agent_config
+    path: agents/wealth-advisor.md
+  - type: agent_config
+    path: agents/legal-counsel.md
+  - type: agent_config
+    path: agents/research-chief.md
+  - type: agent_config
+    path: agents/family-office-ops.md
+  - type: documentation
+    path: docs/investment-workflow.md
+  - type: documentation
+    path: docs/legacy-planning.md
+  - type: template
+    path: templates/investment-memo.yml
+  - type: template
+    path: templates/family-constitution.yml
+
+license: Apache 2.0
+author: smilinTUX
+repository: https://github.com/smilinTux/team-blueprints
